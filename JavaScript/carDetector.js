@@ -39,7 +39,7 @@ dropRegion.addEventListener('click', function(evt) {
 });
 
 imageForm.addEventListener('submit', function(evt) {
-        preventDefault(evt);
+        evt.preventDefault();
         // window.history.back();
 });
 

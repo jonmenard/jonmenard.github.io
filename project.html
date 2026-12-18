@@ -1,17 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" id = "html">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Websites | Jon Menard's Portfolio</title>
+    <meta name="author" content="Jon Menard">
+    <meta name="description" content="Websites built by Jon Menard, including Track My Lifts.">
+    <link rel="canonical" href="https://jonmenard.github.io/project.html">
+    <meta property="og:title" content="Websites | Jon Menard's Portfolio">
+    <meta property="og:description" content="Websites built by Jon Menard, including Track My Lifts.">
+    <meta property="og:url" content="https://jonmenard.github.io/project.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
+    <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
+    <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DZ8WLB359"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-2DZ8WLB359');
+    </script>
+    <link rel="stylesheet" media="screen and (min-width: 1200px)" href="CSS/websiteStyle.css">
+    <link rel="stylesheet" media="screen and (max-width: 1200px)" href="CSS/websiteStyleMobile.css">
+    <link rel="stylesheet" href="Submodules/Minesweeper/CSS/minesweeper.css">
+    <link rel="stylesheet" href="Submodules/Tetris/CSS/tetris.css">
+</head>
 
 <script src = "JavaScript/jquery-3.4.1.js"></script>
     <script> 
         $(function(){
             $("header").load("header.html"); 
-            $("head").load("head.html");
             
             $("footer").load("footer.html"); 
         });
     </script>
-    <head>
-    </head>
 <body hidden>
     <header></header>
     <div id = "content" >

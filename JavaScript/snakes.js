@@ -270,7 +270,7 @@ function newFoodLocation() {
   };
 
   for (let i = 0; i < snake.length; i++) {
-    if (food.x - snake[i].x <= 2 && food.y - snake[i].y <= 2) {
+    if (Math.abs(food.x - snake[i].x) <= 2 && Math.abs(food.y - snake[i].y) <= 2) {
       newFoodLocation();
       return;
     }

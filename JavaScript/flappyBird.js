@@ -133,8 +133,10 @@ function drawPipes(){
         
 
         if((topPipes[i].x + boxWidthRatio*2) <= 0){
-            topPipes.pop;
-            bottomPipes.pop;
+            topPipes.splice(i, 1);
+            bottomPipes.splice(i, 1);
+            i--;
+            continue;
         }
 
         // if pipe is in the same area the bird could be, check for collison

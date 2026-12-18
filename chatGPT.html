@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Classification form.">
     <title>Classification Form</title>
   </head>
   <body>
@@ -89,7 +91,10 @@
         .then(data => {
           const resultElement = document.getElementById('result');
           const response = JSON.parse(data);
-          resultElement.innerHTML = " ChatGPT clasified the content as:<strong>" +  response.choices[0].text + "</strong>";
+          resultElement.textContent = " ChatGPT clasified the content as:";
+          const strong = document.createElement('strong');
+          strong.textContent = response.choices[0].text;
+          resultElement.appendChild(strong);
         })
         .catch(error => {
           const resultElement = document.getElementById('result');

@@ -1,16 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" id = "html">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | Jon Menard's Portfolio</title>
+    <meta name="author" content="Jon Menard">
+    <meta name="description" content="About Jon Menard, a data scientist and software developer at Larus Technologies in Ottawa.">
+    <link rel="canonical" href="https://jonmenard.github.io/about.html">
+    <meta property="og:title" content="About | Jon Menard's Portfolio">
+    <meta property="og:description" content="About Jon Menard, a data scientist and software developer at Larus Technologies in Ottawa.">
+    <meta property="og:url" content="https://jonmenard.github.io/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
+    <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
+    <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DZ8WLB359"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-2DZ8WLB359');
+    </script>
+    <link rel="stylesheet" media="screen and (min-width: 1200px)" href="CSS/websiteStyle.css">
+    <link rel="stylesheet" media="screen and (max-width: 1200px)" href="CSS/websiteStyleMobile.css">
+    <link rel="stylesheet" href="Submodules/Minesweeper/CSS/minesweeper.css">
+    <link rel="stylesheet" href="Submodules/Tetris/CSS/tetris.css">
+</head>
 
     <script src = "JavaScript/jquery-3.4.1.js"></script>
     <script>
         $(function(){
             $("header").load("header.html");
-            $("head").load("head.html");
             $("footer").load("footer.html");
         });
     </script>
-    <head>
-    </head>
 <body hidden>
     <header></header>
     <main id = "content">
@@ -25,14 +52,20 @@
             <h3 class="header2">Data Scientist / Software Developer - Larus Technologies</h3>
             <div id="aboutMe">
                 <p>
-                    Hello! I'm Jon Menard, a data scientist and software developer at
-                    <strong><a class="body-link" href="https://www.linkedin.com/company/larus-technologies/" target="_blank">Larus Technologies</a></strong> in Ottawa.
-                    My role centers on bridging the company's advanced AI/ML tools with client-facing software applications.
-                    Drawing on my full-stack expertise, including database engineering, cloud and DevOps practices, backend and frontend development, and software architecture, I provide strategic guidance on system design, with a strong emphasis on scalability, maintainability, and security.
-                    I utilize on my experience from a wide range of projects to guide and enforce development best practices,
-                    including Git workflows, project setup, automated linting, performance profiling, and coding standards.
-                    By applying lessons learned across different environments, I help ensure that every project is built on a solid foundation—robust, efficient, and future-proof.
+                    Over the past year I've worked as a software developer and data scientist at
+                    <strong><a class="body-link" href="https://www.linkedin.com/company/larus-technologies/" target="_blank" rel="noopener">Larus Technologies</a></strong> in Ottawa,
+                    on an AI-driven platform that spans the AI and data layer, the web interface and the cloud infrastructure underneath it.
                 </p>
+                <p>
+                    Key responsibilities:
+                </p>
+                <ul>
+                    <li>Designing and building AI features that process and structure documents</li>
+                    <li>Architecting systems for scalability, security and maintainability</li>
+                    <li>Developing backend services, web interfaces and data pipelines</li>
+                    <li>Setting up automated testing, deployment and database migration practices</li>
+                    <li>Reviewing code and setting engineering standards for the team</li>
+                </ul>
                 <p>
                     Previously, I was the lead software developer at Red Rabbit, where I designed and delivered tailored
                     web solutions using Drupal and Laravel frameworks. From registration systems and e-commerce platforms to
@@ -71,7 +104,7 @@
                 <br>
                 <br>
 
-                Last updated September 12, 2025
+                Last updated December 17, 2026
             </div>
         </div>
     </main>
