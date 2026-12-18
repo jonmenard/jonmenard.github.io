@@ -1,0 +1,25 @@
+/* Shared layout for the standalone game pages. The game is the largest square the page allows. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: rgb(20, 20, 20);
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.game {
+  position: relative;
+  width: min(100vw, 100dvh);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

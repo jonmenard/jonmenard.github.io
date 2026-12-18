@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake | Jon Menard</title>
+  <meta name="description" content="Snake, a browser game by Jon Menard, built with JavaScript and HTML canvas.">
+  <link rel="canonical" href="https://jonmenard.github.io/GamePages/snake.html">
+  <meta name="author" content="Jon Menard">
+  <link rel="stylesheet" href="game.css">
+  <style>
+    /* The script positions the title and score in 24-box units; percentages keep them on the canvas at any size. */
+    #SnakesTitle, #SnakesScore, #resetSnake { position: absolute; top: 2.2%; background-color: rgb(20, 20, 20); border: none; }
+    #SnakesTitle, #SnakesScore { font-family: "Changa One"; font-size: 10.42cqw !important; color: rgb(86, 217, 0); }
+    #SnakesTitle { left: 37.5% !important; }
+    #SnakesScore { left: 12.5% !important; }
+    #resetSnake { right: 0.2%; color: red; font-size: max(14px, 1.9cqw); }
+  </style>
+</head>
+<body>
+  <script>
+    // The script reads these two globals; sizes match the games page.
+    var boxWidth, boxWidthRatio;
+    var pixelRatio = window.devicePixelRatio || 1;
+    if (window.matchMedia("(max-width: 1150px)").matches) {
+      boxWidth = 40;
+      boxWidthRatio = Math.ceil(boxWidth * 0.5 * pixelRatio);
+    } else {
+      boxWidth = 44;
+      boxWidthRatio = Math.ceil(boxWidth * 1.5 * pixelRatio);
+    }
+    boxWidthRatio = Math.round(boxWidthRatio / 2) * 2;
+  </script>
+
+  <div id="snakeContainer" class="game">
+    <div id="SnakesTitle">Snakes</div>
+    <div id="SnakesScore">0</div>
+    <button id="resetSnake">Reset</button>
+    <canvas id="snake"></canvas>
+    <script src="../JavaScript/snakes.js"></script>
+  </div>
+</body>
+</html>
