@@ -1,122 +1,330 @@
 <!DOCTYPE html>
-<html lang="en" id = "html">
+<html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jon Menard's Portfolio</title>
-    <meta name="author" content="Jon Menard">
-    <meta name="description" content="A Personal Portfolio Created by Jon Menard">
-    <link rel="canonical" href="https://jonmenard.github.io/">
-    <meta property="og:title" content="Jon Menard's Portfolio">
-    <meta property="og:description" content="A Personal Portfolio Created by Jon Menard">
-    <meta property="og:url" content="https://jonmenard.github.io/">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
-    <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
-    <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
-    <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jon Menard | Software Engineering Portfolio</title>
+  <meta name="author" content="Jon Menard">
+  <meta name="description" content="Software engineering portfolio of Jon Menard: machine learning projects, browser games and selected work.">
+  <link rel="canonical" href="https://jonmenard.github.io/">
+  <meta property="og:title" content="Jon Menard | Software Engineering Portfolio">
+  <meta property="og:description"
+    content="Software engineering portfolio of Jon Menard: machine learning projects, browser games and selected work.">
+  <meta property="og:url" content="https://jonmenard.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
+  <meta property="og:site_name" content="Jon Menard">
+  <meta name="twitter:card" content="summary">
+  <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
+  <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DZ8WLB359"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DZ8WLB359"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-        gtag('config', 'G-2DZ8WLB359');
-    </script>
-    <link rel="stylesheet" media="screen and (min-width: 1200px)" href="CSS/websiteStyle.css">
-    <link rel="stylesheet" media="screen and (max-width: 1200px)" href="CSS/websiteStyleMobile.css">
-    <link rel="stylesheet" href="Submodules/Minesweeper/CSS/minesweeper.css">
-    <link rel="stylesheet" href="Submodules/Tetris/CSS/tetris.css">
-</head>
-    <script src = "JavaScript/jquery-3.4.1.js"></script>
-    <script> 
-        $(function(){
-            $("header").load("header.html"); 
-            $("footer").load("footer.html"); 
-            $(window).resize(function () {
-                $('#main-title-holder').css('min-height', $(window).height() * 0.82);
-                });
-            $(function(){ $(window).resize() });
-            });
-    </script>
-    <body id="indexBody">
-    
-    
-   
-        <header id="header">
-        </header>
-        <main id = "content" >
-            <div id="main-title-holder">
-                <div class="verticalCenter">
-                    <h1 id="mainTitle" class ="indexPageTitles">Jon Menard </h1><br>
-                    
-                    <h2 id="subTitle"  class ="indexPageTitles">Software Engineering Portfolio </h2>
-                    <br>
-                    <div class = "outer">
-                        <div id="chatGPTHolder">
-                            <p id = "chatGPTGreeting"><strong>Chat GPT Greeting: </strong><span id="response"  class ="indexPageTitles"> </span></p>
-                        </div>
-                    <div>
-
-                </div>
-            </div>
-        </main>
-        <footer>
-            
-        
-
-        </footer>
-
-    </body>
-    <script src = "JavaScript/index.js"></script>
-    <script>
-
-        function completePrompt() {
-
-            // Define your API endpoint URL
-            const apiEndpoint = "https://jonmenardportfoliobackend-979240443910.northamerica-northeast2.run.app/test.php";
-            const xhr = new XMLHttpRequest();
-            xhr.open('GET', apiEndpoint);
-            xhr.responseType = 'json';
-            xhr.onload = function () {
-                // Check if the request was successful
-                if (xhr.status === 200 && xhr.response) {
-                    const responseElement = document.getElementById("response");
-                    const message = xhr.response.greeting;
-                    // Display each letter with a delay
-                    function typeWriter(index) {
-                        if (index < message.length) {
-                        responseElement.textContent += message.charAt(index);
-                        responseElement.style.textAlign = "left";
-                        index++;
-                        setTimeout(function() { typeWriter(index); }, 50); // Adjust the delay to control the speed of typing
-                        }
-                    }
-
-                    typeWriter(0);
-                    
-                } else {
-                    // Log an error message
-                    console.error("Request failed. Status: " + xhr.status);
-                }
-            };
-
-            // Set the onerror function to handle any errors
-            xhr.onerror = function () {
-            console.error("Request failed. Network error.");
-            };
-
-            // Send the request with the URL-encoded form data
-            xhr.send();
-
-        }
-    completePrompt()
+    gtag('config', 'G-2DZ8WLB359');
   </script>
 
+  <link rel="stylesheet" href="CSS/site.css">
+  <style>
+    /* Long repo names have no break points; let the phone-width column shrink so they wrap instead of widening the page. */
+    #github-grid>.card {
+      min-width: 0;
+    }
 
+    @media (min-width: 1100px) {
+      .work-grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
 
+    #github-grid h3 a {
+      overflow-wrap: anywhere;
+    }
 
-    </script>
+    #github-grid .card-link {
+      margin-right: 1rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jon Menard",
+    "url": "https://jonmenard.github.io/",
+    "image": "https://jonmenard.github.io/Images/profile.jpg",
+    "jobTitle": "Data Scientist / Software Developer",
+    "worksFor": { "@type": "Organization", "name": "Larus Technologies", "url": "https://www.linkedin.com/company/larus-technologies/" },
+    "sameAs": ["https://github.com/jonmenard", "https://www.linkedin.com/in/jonmenard"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Jon Menard</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="machineLearning.html">ML Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Jon Menard</h1>
+          <p class="subtitle">Software Engineering Portfolio</p>
+          <p>Data scientist and software developer at Larus Technologies in Ottawa, building AI features that process
+            and structure documents.</p>
+          <div class="hero-actions">
+            <a class="button" href="about.html">About me</a>
+            <a class="button" href="games.html">Games</a>
+          </div>
+        </div>
+        <img class="print" src="Images/profile-web.jpg" alt="Portrait of Jon Menard" width="360" height="480">
+      </div>
+
+      <div class="work-grid two">
+        <article class="card wide" id="greeting-card" hidden>
+          <h3>Welcome</h3>
+          <p id="greeting"></p>
+        </article>
+      </div>
+
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <div class="work-grid four">
+          <article class="card">
+            <img class="thumb" src="Images/ml/self-driving.jpg" width="960" height="600"
+              alt="Self-Driving Car: the Unity build of a car trained with reinforcement learning">
+            <h3>Self-Driving Car</h3>
+            <p class="tags">Unity WebGL, reinforcement learning</p>
+            <p>A car trained with reinforcement learning, shown as an embedded Unity WebGL build.</p>
+            <a class="card-link" href="machineLearning.html">View project<span class="visually-hidden"> for Self-Driving
+                Car</span></a>
+          </article>
+
+          <article class="card">
+            <img class="thumb" src="Images/games/minesweeper.jpg" width="960" height="600"
+              alt="Minesweeper board with unrevealed grey cells, and the Easy, Medium, Hard and Expert menu above it.">
+            <h3>Minesweeper</h3>
+            <p class="tags">JavaScript, solver AI</p>
+            <p>Classic Minesweeper with Easy, Medium, Hard and Expert boards, plus a solver that uses neighbour counts
+              and probability.</p>
+            <a class="card-link" href="games.html">Play it<span class="visually-hidden"> for Minesweeper</span></a>
+          </article>
+
+          <article class="card">
+            <img class="thumb" src="Images/games/snake.jpg" width="960" height="600"
+              alt="Snake game: the snake on a dark canvas, with a red food dot and the score above.">
+            <h3>Snake</h3>
+            <p class="tags">JavaScript, HTML canvas</p>
+            <p>The goal of this game is to grow the snake as long as possible by consuming food, and the game is over if
+              it runs into the walls or its own self.</p>
+            <a class="card-link" href="games.html">Play it<span class="visually-hidden"> for Snake</span></a>
+          </article>
+
+          <article class="card">
+            <img class="thumb" src="Images/games/flappy.jpg" width="960" height="600"
+              alt="Flappy Bird game: the title screen with the bird and a play button over the sky.">
+            <h3>Flappy Bird</h3>
+            <p class="tags">JavaScript, HTML canvas</p>
+            <p>Try to get as far as possible: press play to start and any key to jump.</p>
+            <a class="card-link" href="games.html">Play it<span class="visually-hidden"> for Flappy Bird</span></a>
+          </article>
+        </div>
+
+        <section id="github" aria-labelledby="github-heading" hidden>
+          <h2 id="github-heading">On GitHub</h2>
+          <div class="work-grid" id="github-grid"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h2>Contact</h2>
+      <p><a href="mailto:jonmenard007@gmail.com">jonmenard007@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/jonmenard">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jonmenard">LinkedIn</a></li>
+        <li><a href="Documents/JonMenardResume_CV.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="JavaScript/greetings.js"></script>
+  <script>
+    (function () {
+      var card = document.getElementById("greeting-card");
+      var out = document.getElementById("greeting");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var greeting = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+      card.hidden = false;
+      if (reduce) { out.textContent = greeting; return; }
+      var i = 0;
+      var timer = setInterval(function () {
+        out.textContent = greeting.slice(0, ++i);
+        if (i >= greeting.length) { clearInterval(timer); }
+      }, 50);
+    })();
+  </script>
+  <script>
+    (function () {
+      var section = document.getElementById("github");
+      var grid = document.getElementById("github-grid");
+      var CACHE_KEY = "githubRepos.v4";
+      var HOUR_MS = 60 * 60 * 1000;
+      // The repos pinned on github.com/jonmenard. GitHub's public API does not expose pins, so keep this list in step with them.
+      var PINNED = ["Car-Detection-In-Images", "jonmenard.github.io", "Minesweeper", "Tetris", "blackjack-bot"];
+      // These repos are shown elsewhere on the site (home page, games.html, machineLearning.html), so they are left out here.
+      var FEATURED = ["Tetris", "Minesweeper", "blackjack-bot", "JumpIn", "mlCarDetector", "jonmenard.github.io"];
+
+      function readCache() {
+        try {
+          var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+          if (cached && Array.isArray(cached.repos) && Date.now() - cached.savedAt < HOUR_MS) { return cached.repos; }
+        } catch (e) { /* storage unavailable or corrupt: fetch instead */ }
+        return null;
+      }
+
+      function writeCache(repos) {
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), repos: repos })); } catch (e) { /* storage unavailable: fetch next time */ }
+      }
+
+      function fetchRepo(name) {
+        return fetch("https://api.github.com/repos/jonmenard/" + encodeURIComponent(name), { headers: { Accept: "application/vnd.github+json" } })
+          .then(function (res) {
+            if (res.status !== 200) { throw new Error("status " + res.status); }
+            return res.json();
+          });
+      }
+
+      function fetchRepos() {
+        var toShow = PINNED.filter(function (name) { return FEATURED.indexOf(name) === -1; });
+        return Promise.all(toShow.map(fetchRepo))
+          .then(function (all) {
+            return all.filter(function (r) {
+              return !r.fork && !r.archived;
+            }).map(function (r) {
+              return {
+                name: r.name,
+                url: r.html_url,
+                language: r.language,
+                description: r.description,
+                topics: r.topics || [],
+                stars: r.stargazers_count,
+                homepage: r.homepage,
+                updated: r.pushed_at ? r.pushed_at.slice(0, 10) : ""
+              };
+            });
+          });
+      }
+
+      function load() {
+        var cached = readCache();
+        if (cached) { return Promise.resolve(cached); }
+        return fetchRepos().then(function (repos) {
+          if (repos.length) { writeCache(repos); }
+          return repos;
+        });
+      }
+
+      // Hidden suffix so each repeated "View code" and "Live demo" link names its repo.
+      function srName(name) {
+        var span = document.createElement("span");
+        span.className = "visually-hidden";
+        span.textContent = " for " + name;
+        return span;
+      }
+
+      // The API returns no images, so each card uses GitHub's generated repo card.
+      function repoImage(name) {
+        var img = document.createElement("img");
+        img.className = "thumb";
+        img.setAttribute("src", "https://opengraph.githubassets.com/1/jonmenard/" + encodeURIComponent(name));
+        img.width = 1200;
+        img.height = 630;
+        img.loading = "lazy";
+        img.alt = name + ": GitHub repository card";
+        return img;
+      }
+
+      function repoCard(repo) {
+        var article = document.createElement("article");
+        article.className = "card";
+        article.appendChild(repoImage(repo.name));
+
+        var h3 = document.createElement("h3");
+        var nameLink = document.createElement("a");
+        nameLink.setAttribute("href", repo.url);
+        nameLink.textContent = repo.name;
+        h3.appendChild(nameLink);
+        article.appendChild(h3);
+
+        var tagList = [repo.language].concat(repo.topics).filter(Boolean);
+        if (tagList.length) {
+          var tags = document.createElement("p");
+          tags.className = "tags";
+          tags.textContent = tagList.join(", ");
+          article.appendChild(tags);
+        }
+        if (repo.description) {
+          var desc = document.createElement("p");
+          desc.textContent = repo.description;
+          article.appendChild(desc);
+        }
+        if (repo.updated || repo.stars) {
+          var updated = document.createElement("p");
+          var parts = [];
+          if (repo.stars) { parts.push("★ " + repo.stars); }
+          if (repo.updated) { parts.push("Updated " + repo.updated); }
+          updated.textContent = parts.join(" · ");
+          article.appendChild(updated);
+        }
+
+        var links = document.createElement("p");
+        var codeLink = document.createElement("a");
+        codeLink.className = "card-link";
+        codeLink.setAttribute("href", repo.url);
+        codeLink.textContent = "View code";
+        codeLink.appendChild(srName(repo.name));
+        links.appendChild(codeLink);
+        // Skip homepages that point back at this site: the game repos point at games.html, which is already linked.
+        if (repo.homepage && /^https:\/\//.test(repo.homepage) && repo.homepage.indexOf("https://jonmenard.github.io/") !== 0) {
+          var demoLink = document.createElement("a");
+          demoLink.className = "card-link";
+          demoLink.setAttribute("href", repo.homepage);
+          demoLink.textContent = "Live demo";
+          demoLink.appendChild(srName(repo.name));
+          links.appendChild(demoLink);
+        }
+        article.appendChild(links);
+        return article;
+      }
+
+      // Section stays hidden unless there are repos to show, so failures need no handling beyond the catch.
+      Promise.resolve().then(load).then(function (repos) {
+        if (!repos.length) { return; }
+        repos.forEach(function (repo) { grid.appendChild(repoCard(repo)); });
+        section.hidden = false;
+      }).catch(function () { /* network error, non-200 or bad payload: section stays hidden */ });
+    })();
+  </script>
+</body>
+
 </html>

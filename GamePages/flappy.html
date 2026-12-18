@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flappy Bird | Jon Menard</title>
+  <meta name="description" content="Flappy Bird, a browser game by Jon Menard, built with JavaScript and HTML canvas.">
+  <link rel="canonical" href="https://jonmenard.github.io/GamePages/flappy.html">
+  <meta name="author" content="Jon Menard">
+  <!-- The script loads its sprites from paths relative to the site root, so the base is the root. -->
+  <base href="../">
+  <link rel="stylesheet" href="GamePages/game.css">
+  <script src="JavaScript/jquery-3.4.1.js"></script>
+  <style>
+    /* The canvases stack in one grid cell; the start button keeps its place on the game art at any size. */
+    #flappybirdContainer { display: grid; }
+    .flappyBirdCanvas { grid-column: 1; grid-row: 1; }
+    #startFlappyBird { position: absolute; z-index: 6; top: 45.83% !important; left: 25% !important; width: 7.1% !important; height: 7.1% !important; background-color: transparent; border: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <script>
+    // The script reads these two globals; sizes match the games page.
+    var boxWidth, boxWidthRatio;
+    var pixelRatio = window.devicePixelRatio || 1;
+    if (window.matchMedia("(max-width: 1150px)").matches) {
+      boxWidth = 40;
+      boxWidthRatio = Math.ceil(boxWidth * 0.5 * pixelRatio);
+    } else {
+      boxWidth = 44;
+      boxWidthRatio = Math.ceil(boxWidth * 1.5 * pixelRatio);
+    }
+    boxWidthRatio = Math.round(boxWidthRatio / 2) * 2;
+  </script>
+
+  <div id="flappybirdContainer" class="game">
+    <button id="startFlappyBird"></button>
+    <button id="leaderboardsFlappyBird" hidden></button>
+    <table id="leaderboardTable" class="flappyBirdCanvas" hidden></table>
+    <canvas id="background" class="flappyBirdCanvas" height="600px" width="600px" style="z-index: 0;"></canvas>
+    <canvas id="pipes" class="flappyBirdCanvas" height="600px" width="600px" style="z-index: 1;"></canvas>
+    <canvas id="bird" class="flappyBirdCanvas" height="600px" width="600px" style="z-index: 2;"></canvas>
+    <canvas id="gameOver" class="flappyBirdCanvas" height="600px" width="600px" style="z-index: 3;"></canvas>
+    <script src="JavaScript/flappyBird.js"></script>
+  </div>
+</body>
+</html>

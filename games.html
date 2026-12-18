@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" id = "html">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Games | Jon Menard's Portfolio</title>
-    <meta name="author" content="Jon Menard">
-    <meta name="description" content="Browser games by Jon Menard: Snake, Flappy Bird, Minesweeper and Tetris.">
-    <link rel="canonical" href="https://jonmenard.github.io/games.html">
-    <meta property="og:title" content="Games | Jon Menard's Portfolio">
-    <meta property="og:description" content="Browser games by Jon Menard: Snake, Flappy Bird, Minesweeper and Tetris.">
-    <meta property="og:url" content="https://jonmenard.github.io/games.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
-    <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
-    <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
-    <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games | Jon Menard</title>
+  <meta name="author" content="Jon Menard">
+  <meta name="description" content="Games by Jon Menard: Tetris, Minesweeper, Snake, Flappy Bird, Blackjack and JumpIn. Tetris and Minesweeper include an AI player.">
+  <link rel="canonical" href="https://jonmenard.github.io/games.html">
+  <meta property="og:title" content="Games | Jon Menard">
+  <meta property="og:description" content="Games by Jon Menard: Tetris, Minesweeper, Snake, Flappy Bird, Blackjack and JumpIn. Tetris and Minesweeper include an AI player.">
+  <meta property="og:url" content="https://jonmenard.github.io/games.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
+  <meta property="og:site_name" content="Jon Menard">
+  <meta name="twitter:card" content="summary">
+  <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
+  <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DZ8WLB359"></script>
@@ -25,202 +27,157 @@
 
         gtag('config', 'G-2DZ8WLB359');
     </script>
-    <link rel="stylesheet" media="screen and (min-width: 1200px)" href="CSS/websiteStyle.css">
-    <link rel="stylesheet" media="screen and (max-width: 1200px)" href="CSS/websiteStyleMobile.css">
-    <link rel="stylesheet" href="Submodules/Minesweeper/CSS/minesweeper.css">
-    <link rel="stylesheet" href="Submodules/Tetris/CSS/tetris.css">
-</head>
-<script src = "JavaScript/jquery-3.4.1.js"></script>
-    <script>
-        $(function(){
-            $("header").load("header.html");
-            $("footer").load("footer.html");
-        });
-    </script>
 
-
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <!-- <span class="close">&times;</span> -->
-            <div id="modal-content"></div>
-        </div>
-    </div>
-
-
-    <div id="alert" class="alert modal">
-        <div class="alert-content">
-            <span class="close-alert">&times;</span>
-            <div id="alert-content"></div>
-        </div>
-    </div>
-
-
-<body hidden>
-    <header></header>
-    <script>
-        const pixleRatio = window.devicePixelRatio || 1
-        var boxWidthRatio
-        if (window.matchMedia('(max-width: 1150px)').matches) {
-            boxWidth = 40
-            boxWidthRatio = Math.ceil(boxWidth * 0.5 * pixleRatio)//* scale;
-        } else {
-            boxWidth = 44;
-            boxWidthRatio = Math.ceil(boxWidth * 1.5 * pixleRatio)//* scale;
-
-            //console.log(Math.ceil(44 * 1.5 * pixleRatio), (44 * 1.5 * pixleRatio))
-        }
-
-        boxWidthRatio = Math.round(boxWidthRatio / 2) * 2;
-
-        const alertModal = document.getElementById('alert');
-        const alertMessage = document.getElementById('alert-content');
-        const closeAlert = document.querySelector('.close-alert');
-
-        closeAlert.addEventListener('click', function() {
-            alertModal.style.display = 'none';
-        });
-
-        window.addEventListener('click', function(event) {
-            if (event.target == alertModal) {
-                alertModal.style.display = 'none';
-            }
-        });
-
-
-    </script>
-
-    <div id = "content" >
-        <div id = "top">
-            <h1 class="header">Games </h1>
-            <br>
-        </div>
-    </div>
-   <main class= "gameHolder" >
-        <section class="sectionContainer">
-            <div class = "textHolder"  >
-                <h3>1. MineSweeper </h3>
-                <strong>Instructions:</strong> The objective of Minesweeper is to clear a rectangular board containing hidden "mines" or bombs without detonating any of them, with help from clues about the number of neighboring mines in each cell.
-                The board is divided into cells, which can either be blank or contain a number indicating the number of mines in adjacent cells (including diagonals). To win the game, you must flag all the mines and reveal all the other cells. You lose the game if you reveal a cell containing a mine.
-                To reveal a cell, simply click on it. If the cell does not contain a mine, it will reveal the number of adjacent mines, or be blank if there are no adjacent mines. If the cell does contain a mine, the game is over and you lose.
-                To flag a cell as containing a mine, right-click on it. If you flag all the mines and reveal all the other cells, you win. Selecting "Easy", "Medium", "Hard" or "Expert" will reset the game and generate 20, 50, 80 or 120
-                bombs. <br><br> In additon to the game, there is an AI solver which uses various algorithms and techniques to analyze the Minesweeper board and make educated guesses about which cells contain mines. You can active the AI solver by pressing the solve button at the top right
-            </div>
-
-            <div id="minesweeperHolder">
-                <script src = "Submodules/Minesweeper/Scripts/minesweeper.js"> </script>
-            </div>
-        </section>
-        <section class="sectionContainer">
-            <div class="textHolder">
-                <h3>2. Snakes</h3>
-                <strong>Instructions:</strong> The goal of this game is to grow the snake as long as possible. Inorder to grow, the snake needs to consume food. If the snake
-                runs into the walls or its own self the game is over. Click 'reset' before starting a new game.
-            </div>
-            <div id = "snakeContainer" class="game">
-                <div id="SnakesTitle">Snakes</div>
-                <div id="SnakesScore">0</div>
-                <button id="resetSnake">Reset</button>
-                <br>
-                <canvas id="snake"> </canvas>
-                <script src = "JavaScript/snakes.js"></script>
-            </div>
-        </section>
-        <section class="sectionContainer">
-            <div class="textHolder">
-                <h3>3. Flappy Bird</h3>
-                <strong>Instructions:</strong> Try to get as far as possible. Press play to start and any key to jump.
-            </div>
-            <div id = "flappybirdContainer" class="game">
-                <button id = "startFlappyBird"></button>
-                <button id = "leaderboardsFlappyBird" hidden></button>
-                <table id = "leaderboardTable" class="flappyBirdCanvas" hidden></table>
-                <canvas id = "background" class="flappyBirdCanvas" height = "600px" width = "600px"
-                style="z-index: 0;"></canvas>
-                <canvas id = "pipes" class="flappyBirdCanvas" height = "600px" width = "600px"
-                style="z-index: 1;"></canvas>
-                <canvas id = "bird" class="flappyBirdCanvas" height = "600px" width = "600px"
-                style="z-index: 2;"></canvas>
-                <canvas id = "gameOver" class="flappyBirdCanvas" height = "600px" width = "600px"
-                style="z-index: 3;"></canvas>
-                <script src = "JavaScript/flappyBird.js"></script>
-            </div>
-        </section>
-        <section class="sectionContainer">
-            <div class="textHolder">
-                <h3>4. Tetris</h3>
-                <strong>Description: </strong>
-                The objective of Tetris is to place as many pieces as possible.
-                The pieces will start at the top of the screen and drop down towards the bottom.
-                The pieces can be moved left, right, down or rotated.
-                Additionally, the current piece can be swapped with the piece in the hold box.
-                When a row is completely full the row will be cleared, and all tiles above will be moved down one row.
-                If a new piece can not be placed without hitting an already placed object, the game is over.
-                <br><br>
-                'A' and 'S' to move. W to rotate. Space to swap. Enter to fast drop.
-
-            </div>
-
-
-            <div id = "tetrisContainer" style="margin:auto" class="game">
-                <br>
-                <button class = "tetrisButton" id="tetrisStart">Start Game</button>
-                <button class = "tetrisButton" id="tetrisAIStart">Start AI</button>
-                <canvas id="tetris" > </canvas>
-                <script  src = "Submodules/Tetris/Scripts/tetris/aiTetris.js"></script>
-                <script  src = "Submodules/Tetris/Scripts/tetris/tetrisBox.js"></script>
-                <script  src = "Submodules/Tetris/Scripts/tetris/tetrisObject.js"></script>
-                <script  src = "Submodules/Tetris/Scripts/tetris/tetrisGameBoard.js"></script>
-                <script  src = "Submodules/Tetris/Scripts/tetris/tetrisCanvas.js"></script>
-                <script  src = "Submodules/Tetris/Scripts/tetris/tetris.js"></script>
-                <script  src = "Submodules/Tetris/Scripts/tetris/tetrisControler.js"></script>
-            </div>
-        </section>
-    </main>
-    <footer></footer>
-</body>
-
-
-<script>
-
-
-
-
-
-    $(function(){
-        $("#games").before()
-    });
-
-    // let tetrisCanvas = document.getElementById("tetris");
-    // tetrisCanvas.style.maxHeight = "1050px"
-
-    let snakeCanvas = document.getElementById("snake");
-    snakeCanvas.style.maxHeight = "1050px"
-
-    let flappyBackgroundCanvas = document.getElementById("background");
-    flappyBackgroundCanvas.style.maxHeight = "1050px"
-    let flappyPipesCanvas = document.getElementById("pipes");
-    flappyPipesCanvas.style.maxHeight = "1050px"
-    let flappyBirdCanvas = document.getElementById("bird");
-    flappyBirdCanvas.style.maxHeight = "1050px"
-    let flappyGameOverCanvas = document.getElementById("gameOver");
-    flappyGameOverCanvas.style.maxHeight = "1050px"
-
-    const tetrisCanvas = document.getElementById("tetris");
-    function resizeGame(){
-        let avalibleWidth = window.innerWidth
-        let avalibleHeight = Math.min(window.innerHeight, avalibleWidth * 1.04) ;
-        tetrisCanvas.style.height = (avalibleHeight * .90) +"px"
-        tetrisCanvas.style.maxHeight = (avalibleHeight * .90) +"px"
-        resizeButtons()
-
+  <link rel="stylesheet" href="CSS/site.css">
+  <style>
+    .card > img { width: 100%; height: auto; margin-bottom: 1rem; border-radius: 8px; }
+    /* Embedded games: the fit script below scales each game to its frame. */
+    .game-frame { display: block; width: 100%; border: 1px solid var(--muted); }
+    .work-grid .wide { grid-column: 1 / -1; }
+    @media (min-width: 721px) { .game-frame { height: min(90vh, 1000px); } }
+    @media (max-width: 720px) {
+      .game-frame { height: 88vh; }
+      .card.wide { padding: 0.5rem; }
+      main > .container { padding-inline: 0.5rem; }
     }
-    window.addEventListener("load", resizeGame);
-    window.addEventListener("resize", resizeGame);
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Jon Menard</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html" aria-current="page">Games</a></li>
+          <li><a href="machineLearning.html">ML Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main id="main">
+    <div class="container">
+      <h1>Games</h1>
+      <h2 class="visually-hidden">Games</h2>
+      <p>Six games I've built. Tetris and Minesweeper include an AI that plays them.</p>
 
+      <div class="work-grid">
+        <article class="card wide">
+          <h3>Tetris</h3>
+          <p class="tags">JavaScript, HTML canvas, heuristic AI</p>
+          <p>Classic Tetris, played with the keyboard or by an AI that scores each move on block height, holes and completed rows.</p>
+          <p>Play it here, or use the AI mode.</p>
+          <iframe class="game-frame" scrolling="no" src="Submodules/Tetris/index.html" title="Tetris" loading="lazy"></iframe>
+          <a class="card-link" href="https://github.com/jonmenard/Tetris">View code<span class="visually-hidden"> for Tetris</span></a>
+        </article>
 
-</script>
+        <article class="card wide">
+          <h3>Minesweeper</h3>
+          <p class="tags">JavaScript, solver AI</p>
+          <p>Classic Minesweeper with Easy, Medium, Hard and Expert boards, plus a solver that uses neighbour counts and probability.</p>
+          <p>Play it here, or use the AI mode.</p>
+          <iframe class="game-frame" scrolling="no" src="Submodules/Minesweeper/index.html" title="Minesweeper" loading="lazy"></iframe>
+          <a class="card-link" href="https://github.com/jonmenard/Minesweeper">View code<span class="visually-hidden"> for Minesweeper</span></a>
+        </article>
 
+        <article class="card wide">
+          <h3>Snake</h3>
+          <p class="tags">JavaScript, HTML canvas</p>
+          <p>The goal of this game is to grow the snake as long as possible by consuming food, and the game is over if it runs into the walls or its own self.</p>
+          <p>Play it here.</p>
+          <iframe class="game-frame" scrolling="no" src="GamePages/snake.html" title="Snake" loading="lazy"></iframe>
+          <p>Source is in this site</p>
+        </article>
 
+        <article class="card wide">
+          <h3>Flappy Bird</h3>
+          <p class="tags">JavaScript, HTML canvas</p>
+          <p>Try to get as far as possible: press play to start and any key to jump.</p>
+          <p>Play it here.</p>
+          <iframe class="game-frame" scrolling="no" src="GamePages/flappy.html" title="Flappy Bird" loading="lazy"></iframe>
+          <p>Source is in this site</p>
+        </article>
+
+        <article class="card">
+          <img src="https://opengraph.githubassets.com/1/jonmenard/blackjack-bot" width="1200" height="630" alt="Blackjack: GitHub repository card">
+          <h3>Blackjack</h3>
+          <p class="tags">Python, bot</p>
+          <p>A Python recreation of Blackjack, plus an automated bot that plays it.</p>
+          <a class="card-link" href="https://github.com/jonmenard/blackjack-bot">View code<span class="visually-hidden"> for Blackjack</span></a>
+        </article>
+
+        <article class="card">
+          <img src="https://opengraph.githubassets.com/1/jonmenard/JumpIn" width="1200" height="630" alt="JumpIn: GitHub repository card">
+          <h3>JumpIn</h3>
+          <p class="tags">Java</p>
+          <p>A Java recreation of the game JumpIn.</p>
+          <a class="card-link" href="https://github.com/jonmenard/JumpIn">View code<span class="visually-hidden"> for JumpIn</span></a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var MIN_ZOOM = 0.2, MAX_ZOOM = 2, DEBOUNCE_MS = 150;
+      var frames = Array.prototype.slice.call(document.querySelectorAll("iframe.game-frame"));
+
+      // Scales the game inside the frame so its whole board fits. Cross-origin frames are skipped silently.
+      function fit(frame) {
+        try {
+          var doc = frame.contentDocument;
+          if (!doc || !doc.body) return;
+          doc.documentElement.style.overflow = "hidden";
+          doc.body.style.overflow = "hidden";
+          // The first pass starts from zoom 1. CSS zoom rounds 1px borders, so the natural size shifts a little
+          // at each zoom; two more passes re-measure at the new zoom and settle it.
+          var zoom = 1;
+          for (var pass = 0; pass < 3; pass++) {
+            doc.body.style.zoom = zoom;
+            var naturalWidth = doc.body.scrollWidth;
+            var naturalHeight = doc.body.scrollHeight;
+            if (!naturalWidth || !naturalHeight) return;
+            var fitZoom = Math.min(frame.clientWidth / naturalWidth, frame.clientHeight / naturalHeight);
+            zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, fitZoom));
+          }
+          doc.body.style.zoom = zoom;
+        } catch (error) {
+          // Cross-origin frame: it keeps its CSS sizing.
+        }
+      }
+
+      frames.forEach(function (frame) {
+        frame.addEventListener("load", function () { fit(frame); });
+      });
+
+      var timer;
+      window.addEventListener("resize", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { frames.forEach(fit); }, DEBOUNCE_MS);
+      });
+
+      if ("ResizeObserver" in window) {
+        var observer = new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) { fit(entry.target); });
+        });
+        frames.forEach(function (frame) { observer.observe(frame); });
+      }
+    })();
+  </script>
+  <footer class="site-footer">
+    <div class="container">
+      <h2>Contact</h2>
+      <p><a href="mailto:jonmenard007@gmail.com">jonmenard007@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/jonmenard">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jonmenard">LinkedIn</a></li>
+        <li><a href="Documents/JonMenardResume_CV.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>

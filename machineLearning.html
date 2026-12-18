@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" id = "html">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Machine Learning Projects | Jon Menard's Portfolio</title>
-    <meta name="author" content="Jon Menard">
-    <meta name="description" content="Machine learning projects by Jon Menard, including a car detector and a self-driving car simulation.">
-    <link rel="canonical" href="https://jonmenard.github.io/machineLearning.html">
-    <meta property="og:title" content="Machine Learning Projects | Jon Menard's Portfolio">
-    <meta property="og:description" content="Machine learning projects by Jon Menard, including a car detector and a self-driving car simulation.">
-    <meta property="og:url" content="https://jonmenard.github.io/machineLearning.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
-    <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
-    <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
-    <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning Projects | Jon Menard</title>
+  <meta name="author" content="Jon Menard">
+  <meta name="description" content="Machine learning projects by Jon Menard: an evolutionary AI demo, a car detector that runs in the browser, and a self-driving car simulation.">
+  <link rel="canonical" href="https://jonmenard.github.io/machineLearning.html">
+  <meta property="og:title" content="Machine Learning Projects | Jon Menard">
+  <meta property="og:description" content="Machine learning projects by Jon Menard: an evolutionary AI demo, a car detector that runs in the browser, and a self-driving car simulation.">
+  <meta property="og:url" content="https://jonmenard.github.io/machineLearning.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jonmenard.github.io/Images/profile.jpg">
+  <meta property="og:site_name" content="Jon Menard">
+  <meta name="twitter:card" content="summary">
+  <meta name="google-site-verification" content="htCpJGRqI7GM3uQLe3O-Te9jp7ie57YMHuNe2NNyQ0s" />
+  <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DZ8WLB359"></script>
@@ -25,168 +27,122 @@
 
         gtag('config', 'G-2DZ8WLB359');
     </script>
-    <link rel="stylesheet" media="screen and (min-width: 1200px)" href="CSS/websiteStyle.css">
-    <link rel="stylesheet" media="screen and (max-width: 1200px)" href="CSS/websiteStyleMobile.css">
-    <link rel="stylesheet" href="Submodules/Minesweeper/CSS/minesweeper.css">
-    <link rel="stylesheet" href="Submodules/Tetris/CSS/tetris.css">
+
+  <link rel="stylesheet" href="CSS/site.css">
+  <style>
+    .work-grid .wide { grid-column: 1 / -1; }
+    /* Demo canvases and the Unity view are wider than a phone: the card must not grow to fit them. */
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+    .work-grid > .card { min-width: 0; }
+    .demo { margin-top: 1.5rem; }
+    .demo-note { color: var(--muted); }
+
+    /* Evolutionary AI: ai.js sets the canvas and control sizes, so the canvas scrolls inside its box rather than the page. */
+    #aiToolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+    #aiInformation { font-weight: 700; }
+    #aiButtons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .aiButton { min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-family: var(--font); cursor: pointer; }
+    .aiButton:hover { border-color: var(--accent); }
+    #aiContainer { max-width: 100%; overflow-x: auto; }
+    #screen { display: block; border: 1px solid var(--border); }
+
+    /* Car detector: drop zone, previews and the prediction label set by carDetector.js. */
+    #drop-region { padding: 1.5rem 1rem; border: 2px dashed var(--border); border-radius: 12px; background: var(--bg); text-align: center; cursor: pointer; transition: border-color 0.2s; }
+    #drop-region:hover, #drop-region.hover { border-color: var(--accent); }
+    .drop-message { color: var(--muted); }
+    #image-preview { position: relative; max-width: 810px; margin: 1rem auto 0; }
+    .image-view { position: relative; margin: 0.5rem 0; }
+    .image-view img { border: 1px solid var(--border); }
+    .imgResult { position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.25rem 0.5rem; border-radius: 8px; background: rgba(0, 0, 0, 0.7); font-weight: 700; }
+    .car { color: #5ef55e; }
+    .no-car { color: #ff6b6b; }
+
+    /* Self-driving car: Unity canvas keeps its 5962 x 3353 render size and scales to the card. */
+    #unity-container { position: relative; width: 100%; }
+    #unity-canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 5962 / 3353; background: #231F20; }
+    #unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; text-align: center; }
+    #unity-progress-bar-empty { width: 160px; height: 8px; margin: 0 auto; border-radius: 4px; background: var(--border); }
+    #unity-progress-bar-full { width: 0; height: 100%; border-radius: 4px; background: var(--accent); }
+    #unity-warning { position: absolute; top: 0; left: 0; right: 0; display: none; padding: 0.5rem; background: #fff; color: #000; }
+  </style>
 </head>
-<script src = "JavaScript/jquery-3.4.1.js"></script>
-<script  src = "JavaScript/tf.min.js"></script>
-    <script> 
-        $(function(){
-            $("header").load("header.html"); 
-            $("footer").load("footer.html");  
-        });
-        
-    </script>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <style>
-        img{
-            position: relative;
-            border: solid black 1px;
-        }
-
-        .image-view, img{
-            height: 450px;
-            width: 800px;
-            max-width: 800px;
-            max-height: 450px;
-
-        }
-        @media (max-width: 1200px) {
-            .image-view, img { width: auto; height: auto; max-width: 100%; max-height: none; }
-        }
-    </style>
-<body hidden>
-    <header></header>
-
-    <script>
-        boxWidth = 0;
-        if (window.matchMedia('(max-width: 1300px)').matches) {
-            boxWidth = 40;
-        } else {
-            boxWidth = 44;
-        }
-        
-    </script>
-    
-    <div id = "content" >
-        <div id = "top">
-            <h1 class="header">Machine Learning Projects </h1>
-            <p class="notice" > * These projects use machine learning which is very cpu intensive. Some projects may not run on mobile devices</p>
-            <br>
-        </div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Jon Menard</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="machineLearning.html" aria-current="page">ML Projects</a></li>
+        </ul>
+      </nav>
     </div>
-    <!-- <main id = "content" >
-        <div id="main-title-holder">
-            <h1 id="mainTitle">Jon's Portfolio </h1>
-            <img id = "profilePicture" src="Images/profile.jpg" alt="Image of Jon Menard" hidden>
-        </div>
-    </main> -->
+  </header>
 
-    
-   <main class= "gameHolder" >
-    
-    <section class="sectionContainer">
-        <div class="textHolder">
-            <h3>1. Evolutionary AI (Genetic Algorithm)</h3>
-            <strong>Description: </strong>
-            This is an example of an extremely simple artificial intelligence. Using a ranking system, the top half of dots from the previous 
-            generation are duplicated and passed on to the next generation. Each dot's instruction is then mutated based off how well they did, 
-            and another attempt to reach the destination is attempted. The process is repeated endlessly. A perfect result will never be achieved,
-            since mutation will always occur. Over time the dots should make progress towards the destination, however because of how simple this algorithm
-            is, it is possible for a solution to never happen. This algorithm is often refered to as the Genetic Algorithm<br><br>
-            <strong>Instructions: </strong>
-            In order to run a simulation, press Start. Clicking and dragging will draw rectangles that the dots must avoid. Pressing Undo will remove the last 
-            object drawn. Reset clears the entire screen. Pressing Stop will pause the simulation. Show More and Show Less will toggle the amount of generations 
-            that are run in the background before another one is shown.
+  <main id="main">
+    <div class="container">
+      <h1>ML Projects</h1>
+      <p class="demo-note">These projects use machine learning, which is very CPU intensive. The self-driving car demo does not run on phones.</p>
 
-        </div>
-        <div id="aiContainer">
-            <div id="ai">
-                <div id="aiInformation">Generation: 0</div>
-                <div id="aiButtons">
-                    <button class = "aiButton" id= "start">Start</button>
-                    <button class = "aiButton" id= "stop">Stop</button>
-                    <button class = "aiButton" id= "resetAI">Reset</button>
-                    <button class = "aiButton" id= "remove">Undo</button>
-                    <button class = "aiButton" id= "show">Show Less</button>
-                    <button class = "aiButton" id= "less">Show More</button>  
-                </div>
-                <canvas id = "screen" height="600" width="600"></canvas>
-                <script src = "JavaScript/ai.js"></script>
-            </div>
-        </div>
-    </section>
-    <section class="sectionContainer">
-        <div class = "textHolder"  >
-            <h3>2. ML Car Detector (Supervised Learning)</h3>
-            <strong>About:</strong> Detect if a car is in an image using my trained machine learning model. Drag or drop an image 
-            to see if the model predicts the presence of a car in the image. The model was trainied using a 40,000 image dataset hand sorted by myself. 
-            The dataset is still in progress and the model will be re-trained once it is complete. The dataset and model training source code can be found on my <a class="whiteHref" href = "https://github.com/jonmenard/mlCarDetector" >github page</a>
-        </div>
+      <div class="work-grid">
+        <article class="card wide">
+          <h2>1. Evolutionary AI (Genetic Algorithm)</h2>
+          <p><strong>Description:</strong> This is an example of an extremely simple artificial intelligence. Using a ranking system, the top half of dots from the previous generation are duplicated and passed on to the next generation. Each dot's instruction is then mutated based off how well they did, and another attempt to reach the destination is attempted. The process is repeated endlessly. A perfect result will never be achieved, since mutation will always occur. Over time the dots should make progress towards the destination, however because of how simple this algorithm is, it is possible for a solution to never happen. This algorithm is often referred to as the Genetic Algorithm.</p>
+          <p><strong>Instructions:</strong> In order to run a simulation, press Start. Clicking and dragging will draw rectangles that the dots must avoid. Pressing Undo will remove the last object drawn. Reset clears the entire screen. Pressing Stop will pause the simulation. Show More and Show Less will toggle the amount of generations that are run in the background before another one is shown.</p>
 
-        <div id="formContainer" class="ui massive white segment">
-            <form class="ui massive form" action = "/uploadfile" method="post" id="mlImageForm">
-                <h2 class="ui dividing">Upload Images to Analyze</h2>
-                <div class="ui icon input">
-                    <div id="drop-region">
-                        <div class="drop-message">
-                            Drag & Drop Images or Click to Upload
-                        </div>
-                        <div id="image-preview">
-                            <!-- <div class = "image-view"> 
-                                <img src="00_7c1f7804-bb196f49.jpg" alt="Girl in a jacket">
-                                <div class = "imgResult"> 
-                                </div>
-                                
-                                
-                                <div class = "overlay">
-                                    
-                                </div>
-                                <div class = "feedback">
-                                    
-                                            <button class="feedbackButton wrong" value="22_75844058-fe62-4697-ae4f-ab3886414e49.jpg">
-                                                
-                                                    Wrong
-                                            </button>
-                                        
-                                            
-                                            <button class="feedbackButton correct" value="22_75844058-fe62-4697-ae4f-ab3886414e49.jpg">
-                                                
-                                                    Correct
-                                            </button>
-                                            
-                                        
-                                </div>
-                            </div>     -->
-                        </div>
-                    </div>  
-                </div> 
-            </form>
-        </div>
-    </section>
-    <section class="sectionContainer">
-        <div class="textHolder">
-            <h3>3. Self Driving Car (Reinforcement Learning)</h3>
-            <strong>Description: </strong> A Self-Driving Car trainied using Reinforcement Learning
-            
-
-        </div>
-        <div id="gameContainer" >
-        <div id="unity-container"  class="unity-desktop">
-            <canvas id="unity-canvas" style="margin:auto" width=5962 height=3353></canvas>
-            <div id="unity-loading-bar">
-              <div id="unity-logo"></div>
-              <div id="unity-progress-bar-empty">
-                <div id="unity-progress-bar-full"></div>
+          <div class="demo">
+            <div id="aiToolbar">
+              <div id="aiInformation" aria-live="polite">Generation: 0</div>
+              <div id="aiButtons">
+                <button class="aiButton" id="start">Start</button>
+                <button class="aiButton" id="stop">Stop</button>
+                <button class="aiButton" id="resetAI">Reset</button>
+                <button class="aiButton" id="remove">Undo</button>
+                <button class="aiButton" id="show">Show Less</button>
+                <button class="aiButton" id="less">Show More</button>
               </div>
             </div>
-            <div id="unity-warning"> </div>
-            <div id="unity-footer">
-             
-              <div id="unity-fullscreen-button"></div>
-              
+            <div id="aiContainer">
+              <canvas id="screen" height="600" width="600" role="img" aria-label="Evolutionary AI simulation: dots moving toward a destination on a canvas"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <h2>2. ML Car Detector (Supervised Learning)</h2>
+          <p><strong>About:</strong> Detect if a car is in an image using my trained machine learning model. Drag or drop an image to see if the model predicts the presence of a car in the image. The model was trained using a 40,000 image dataset hand sorted by myself. The dataset is still in progress and the model will be re-trained once it is complete. The dataset and model training source code can be found on my <a href="https://github.com/jonmenard/mlCarDetector">github page</a>.</p>
+
+          <div class="demo">
+            <form action="/uploadfile" method="post" id="mlImageForm">
+              <h3>Upload Images to Analyze</h3>
+              <div id="drop-region">
+                <div class="drop-message">Drag &amp; Drop Images or Click to Upload</div>
+                <div id="image-preview"></div>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <h2>3. Self Driving Car (Reinforcement Learning)</h2>
+          <p><strong>Description:</strong> A self-driving car trained using reinforcement learning.</p>
+
+          <div class="demo">
+            <div id="unity-container">
+              <canvas id="unity-canvas" width="5962" height="3353"></canvas>
+              <div id="unity-loading-bar">
+                <div id="unity-progress-bar-empty">
+                  <div id="unity-progress-bar-full"></div>
+                </div>
+              </div>
+              <div id="unity-warning"></div>
+              <div id="unity-footer">
+                <div id="unity-fullscreen-button"></div>
+              </div>
             </div>
           </div>
           <script>
@@ -196,13 +152,10 @@
             var progressBarFull = document.querySelector("#unity-progress-bar-full");
             var fullscreenButton = document.querySelector("#unity-fullscreen-button");
             var warningBanner = document.querySelector("#unity-warning");
-      
+
             // Shows a temporary message banner/ribbon for a few seconds, or
             // a permanent error message on top of the canvas if type=='error'.
             // If type=='warning', a yellow highlight color is used.
-            // Modify or remove this function to customize the visually presented
-            // way that non-critical warnings and error messages are presented to the
-            // user.
             function unityShowBanner(msg, type) {
               function updateBannerVisibility() {
                 warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
@@ -220,7 +173,7 @@
               }
               updateBannerVisibility();
             }
-      
+
             var buildUrl = "./machineLearning/selfDrivingCar/Build";
             var loaderUrl = buildUrl + "/WEB_GL2.loader.js";
             var config = {
@@ -232,73 +185,58 @@
               productName: "UnityEnvironment",
               productVersion: "1.0",
               matchWebGLToCanvasSize: false,
-              // showBanner: unityShowBanner,
+              // Avoid draining fillrate performance on mobile devices and on high DPI screens.
+              devicePixelRatio: 0,
             };
-      
-            // By default Unity keeps WebGL canvas render target size matched with
-            // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-            // Set this to false if you want to decouple this synchronization from
-            // happening inside the engine, and you would instead like to size up
-            // the canvas DOM size and WebGL render target sizes yourself.
-            // config.matchWebGLToCanvasSize = false;
-      
+
             if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
               container.className = "unity-mobile";
-              // Avoid draining fillrate performance on mobile devices,
-              // and default/override low DPI mode on mobile browsers.
-              config.devicePixelRatio = 0;
               unityShowBanner('WebGL builds are not supported on mobile devices.');
             } else {
-              config.devicePixelRatio = 0;
-              canvas.style.width = 1920
-              canvas.style.height = 1080
+              loadingBar.style.display = "block";
+
+              var script = document.createElement("script");
+              script.src = loaderUrl;
+              script.onload = () => {
+                createUnityInstance(canvas, config, (progress) => {
+                  progressBarFull.style.width = 100 * progress + "%";
+                }).then((unityInstance) => {
+                  loadingBar.style.display = "none";
+                  fullscreenButton.onclick = () => {
+                    unityInstance.SetFullscreen(1);
+                  };
+                }).catch((message) => {
+                  unityShowBanner(String(message), 'error');
+                });
+              };
+              document.body.appendChild(script);
+
             }
-            loadingBar.style.display = "block";
-      
-            var script = document.createElement("script");
-            script.src = loaderUrl;
-            script.onload = () => {
-              createUnityInstance(canvas, config, (progress) => {
-                progressBarFull.style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                loadingBar.style.display = "none";
-                fullscreenButton.onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-            document.body.appendChild(script);
           </script>
-        </div>
-    </section>
+        </article>
+      </div>
+    </div>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <h2>Contact</h2>
+      <p><a href="mailto:jonmenard007@gmail.com">jonmenard007@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/jonmenard">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jonmenard">LinkedIn</a></li>
+        <li><a href="Documents/JonMenardResume_CV.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
 
-    </main>
-    <footer></footer>
+  <script src="JavaScript/jquery-3.4.1.js"></script>
+  <script src="JavaScript/tf.min.js"></script>
+  <script>
+    // ai.js reads boxWidth to size the Evolutionary AI canvas.
+    var boxWidth = window.matchMedia('(max-width: 1300px)').matches ? 40 : 44;
+  </script>
+  <script src="JavaScript/ai.js"></script>
+  <script type="module" src="JavaScript/carDetector.js"></script>
 </body>
-
-
-<script type="module" src = "JavaScript/carDetector.js"></script>
-<script>
-$(function(){
-    $("#machineLearning").before()
-});
-
-$("#mlImageForm").css("width", boxWidth * 24 + 10 );
-
-
-function reSizeALL(){
-  let flappyBackgroundCanvas = document.getElementById("unity-canvas");
-  flappyBackgroundCanvas.style.maxHeight = "1000px"
-  flappyBackgroundCanvas.style.maxWidth = "1500px"
-  
-
-  // unityInstance.SetFullscreen(1);
-  }
-  window.addEventListener("load", reSizeALL);
-
-
-</script>
 </html>
